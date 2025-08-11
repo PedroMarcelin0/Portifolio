@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedro - Portfólio de Programação</title>
+    <meta name="description" content="Portfólio profissional de Pedro, Desenvolvedor em formação">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/estilo.css">
+    
+    <style>
+        .rodape {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            margin-top: 3rem;
+            position: relative;
+            width: 100%;
+            z-index: 10;
+        }
+        .rodape p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            color: white;
+            margin: 0;
+        }
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('./assets/imagens/background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-image"></div>
+
+    <main class="conteudo-principal">
+        <header class="cabecalho">
+            <h1 class="saudacao">Olá, <span class="emoji">✌🏾</span> sou o Pedro</h1>
+            <h2 class="titulo-principal">Desenvolvedor em formação...</h2>
+            
+            <div class="redes-sociais">
+                <a href="https://github.com/PedroMarcelin0" class="botao-rede" id="github" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i>
+                    <span class="dica">GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/pedro-marcelino-3390b6261/" class="botao-rede" id="linkedin" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-linkedin-in"></i>
+                    <span class="dica">LinkedIn</span>
+                </a>
+                <a href="./assets/curriculo.pdf" download="Curriculo_Pedro Marcelino.pdf" class="botao-rede" id="curriculo" aria-label="Currículo">
+                    <i class="fas fa-file-alt"></i>
+                    <span class="dica">Currículo</span>
+                </a>
+            </div>
+        </header>
+
+        <section class="projetos">
+            <h2 class="titulo-secao">Meus Projetos</h2>
+            
+            <div class="galeria-projetos">
+                <article class="cartao-projeto">
+                    <div class="imagem-container">
+                        <img src="./assets/imagens/Dashboard.png" alt="Banco" class="imagem-projeto" loading="lazy">
+                    </div>
+                    <div class="info-projeto">
+                        <h3 class="titulo-projeto">Dashboard</h3>
+                        <p class="descricao-projeto">Banco NexusBank.</p>
+                        <a href="https://pedromarcelin0.github.io/Dashboard/" class="botao-visualizar" target="_blank" rel="noopener noreferrer">Visite</a>
+                    </div>
+                </article>
+
+                <article class="cartao-projeto">
+                    <div class="imagem-container">
+                        <img src="./assets/imagens/Landing Page.png" alt="Landing Page" class="imagem-projeto" loading="lazy">
+                    </div>
+                    <div class="info-projeto">
+                        <h3 class="titulo-projeto">Landing Page</h3>
+                        <p class="descricao-projeto">Pagina da Velocibike.</p>
+                        <a href="https://pedromarcelin0.github.io/Landing-Page/" class="botao-visualizar" target="_blank" rel="noopener noreferrer">Visite</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>© <span class="ano-atual">2025</span> Pedro Marcelino. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!document.querySelector('.rodape')) {
+                const novoRodape = document.createElement('footer');
+                novoRodape.className = 'rodape';
+                novoRodape.innerHTML = '<p>© <span class="ano-atual">2025</span> Pedro Marcelino. Todos os direitos reservados.</p>';
+                document.body.appendChild(novoRodape);
+            }
+
+            const anoAtual = document.querySelector('.ano-atual');
+            if (anoAtual) {
+                anoAtual.textContent = new Date().getFullYear();
+            }
+
+            const githubBtn = document.getElementById('github');
+            const linkedinBtn = document.getElementById('linkedin');
+            
+            githubBtn.href = "https://github.com/PedroMarcelin0";
+            linkedinBtn.href = "https://www.linkedin.com/in/pedro-marcelino-3390b6261/";
+
+            const projetos = document.querySelectorAll('.cartao-projeto');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        entry.target.style.transitionDelay = `${index * 0.15}s`;
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            projetos.forEach(projeto => observer.observe(projeto));
+
+            const bgImage = document.querySelector('.background-image');
+            const img = new Image();
+            img.src = getComputedStyle(bgImage).backgroundImage.match(/url\(["']?([^"']*)["']?\)/)[1];
+            
+            img.onerror = function() {
+                console.error('Imagem de fundo não carregada');
+                bgImage.style.backgroundColor = '#f8f8f8';
+            };
+            
+            window.addEventListener('load', function() {
+                document.body.classList.add('loaded');
+            });
+        });
+    </script>
+</body>
+</html>
